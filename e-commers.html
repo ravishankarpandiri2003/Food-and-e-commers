@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>E-Commerce Cart</title>
+
+  <style>
+
+    body {
+      font-family: Arial;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+
+    h1, h2 {
+      text-align: center;
+    }
+
+    #products,
+    #cartItems {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: white;
+      width: 220px;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 5px gray;
+      text-align: center;
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    button {
+      padding: 10px;
+      margin-top: 10px;
+      width: 100%;
+      cursor: pointer;
+      border: none;
+      background: black;
+      color: white;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background: green;
+    }
+
+    #total {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 22px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1>E-Commerce Website</h1>
+
+  <div id="products"></div>
+
+  <h2>Cart Items</h2>
+
+  <div id="cartItems"></div>
+
+  <h2 id="total">Total: ₹0</h2>
+
+
+  <script>
+
+    let cart = [];
+
+    let products = [];
+
+
+    // Fake API using Promise
+
+    const myPromise = new Promise(function(resolve, reject) {
+
+      let data = [
+
+        {
+          id: 1,
+          name: "Laptop",
+          price: 50000,
+          image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853"
+        },
+
+        {
+          id: 2,
+          name: "Mobile",
+          price: 25000,
+          image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9"
+        },
+
+        {
+          id: 3,
+          name: "Headphones",
+          price: 3000,
+          image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e"
+        },
+
+        {
+          id: 4,
+          name: "Keyboard",
+          price: 1500,
+          image: "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae"
+        }
+
+      ];
+
+      let ok = true;
+
+      if (ok) {
+
+        resolve(data);
+
+      } else {
+
+        reject("Data not found");
+
+      }
+
+    });
+
+
+
+    // Promise Handling
+
+    myPromise
+
+    .then(function(data) {
+
+      products = [...data];
+
+      displayProducts();
+
+    })
+
+    .catch(function(error) {
+
+      console.log(error);
+
+    });
+
+
+
+
+    // Display Products
+
+    function displayProducts() {
+
+      const productContainer =
+        document.getElementById("products");
+
+      productContainer.innerHTML = "";
+
+
+
+      products.forEach(function(product) {
+
+        productContainer.innerHTML += `
+
+          <div class="card">
+
+            <img src="${product.image}">
+
+            <h3>${product.name}</h3>
+
+            <p>₹${product.price}</p>
+
+            <button onclick="addToCart(${product.id})">
+
+              Add To Cart
+
+            </button>
+
+          </div>
+
+        `;
+
+      });
+
+    }
+
+
+
+
+    // Add To Cart
+
+    function addToCart(id) {
+
+      const product = products.find(function(item) {
+
+        return item.id === id;
+
+      });
+
+      cart.push(product);
+
+      showCart();
+
+    }
+
+
+
+
+    // Show Cart
+
+    function showCart() {
+
+      const cartContainer =
+        document.getElementById("cartItems");
+
+      cartContainer.innerHTML = "";
+
+      let total = 0;
+
+
+
+      cart.forEach(function(item, index) {
+
+        total = total + item.price;
+
+        cartContainer.innerHTML += `
+
+          <div class="card">
+
+            <img src="${item.image}">
+
+            <h3>${item.name}</h3>
+
+            <p>₹${item.price}</p>
+
+            <button onclick="removeFromCart(${index})">
+
+              Remove
+
+            </button>
+
+          </div>
+
+        `;
+
+      });
+
+
+
+      document.getElementById("total").innerText =
+
+        "Total: ₹" + total;
+
+    }
+
+
+
+
+    // Remove From Cart
+
+    function removeFromCart(index) {
+
+      cart.splice(index, 1);
+
+      showCart();
+
+    }
+
+  </script>
+
+</body>
+</html>

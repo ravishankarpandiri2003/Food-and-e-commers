@@ -1,0 +1,153 @@
+header{
+    display: flex;
+    position: fixed;
+    padding: 2px;
+    top: 0;
+    left: 4;
+    z-index: 1;
+    width: 100%;
+    background-color: #000000;
+    justify-content: space-between;
+    color:#ffffff;
+    align-items: center;
+}
+.ab{
+    background-color: rgb(255, 255, 255);
+    position: relative;
+    top: 50;
+}       
+.a{
+    position: absolute;
+    top: 10px;
+    background-color: #000000;
+}
+
+li{
+    display: flex;
+    justify-content: space-evenly;
+}
+button{
+    padding: 8px 16px;
+    border-radius: 5px;
+    background-color: #ff0000;
+}
+ul{
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+.b1{
+    color: rgb(34, 190, 117);
+}
+.b3{
+    color: burlywood;
+}
+.b3{
+    color: blueviolet;
+}
+.b4{
+    color: chartreuse;
+}
+.b{
+    background-color: #ffffff;
+    position: relative;
+    top: 70px;
+    display: flex;
+}
+.c{
+    padding: 10px;
+    width: 50%;
+}
+.hero{
+    padding: 1px;
+    width: 5%;
+}
+ul{
+    font-weight: 900;
+    display: flex;
+}
+.image{
+    padding: 10px;
+    width: 70%;
+    height: 90%;
+    display: flex;
+    border-radius: 100px;
+    position: relative;
+}
+.but1{
+    background-color: red;
+}
+.text{
+    align-items: center;
+}
+.hero{
+    border-radius:20%;
+    left: 200px;
+    position: relative;
+    width:30%;
+    display: flex;
+}
+.logo{
+    position: absolute;
+    top: 30px;
+    left: 200px;
+    background-color: red;
+    color: white;
+    padding: 2px 5px;
+    border-radius: 30px;
+    font-size: 20px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-evenly;
+}
+.items_names{
+    position: sticky;
+    top: 5%;
+    width: 20%;
+    padding: 10px;
+    height:250px ;
+    background-color: rgb(132, 135, 137);
+    color: #000000;
+    border: 1px solid black;
+    border-radius: 30px;
+    margin: 30px;
+    align-items: center;
+
+}
+ul{
+    font-size: 20px;
+}
+.item_images{
+    width: 80%;
+    padding: 5px;
+    border: solid black;
+    gap:30px;
+    flex-wrap: wrap;
+    display: flex;
+
+}
+.main{
+    
+    padding: 20px;
+    display: flex;
+    
+}
+
+.innerimages{
+    padding: 10px;
+    
+}
+.innerimages img{
+    width: 100%;
+    object-fit: cover;
+     flex-wrap: wrap;
+}
+.f{
+    background-color: aqua;
+    width: 50%;
+    height: 2000px;
+}
+.p{
+    position: absolute;
+    top: 100;
+}
